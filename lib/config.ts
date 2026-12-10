@@ -52,7 +52,7 @@ export const TESTS = [
     id: "radio",
     nume: "Radio",
     descriere: "Testul teoretic pentru Radio / TET",
-    timpSecunde: 360,
+    timpSecunde: 300,
     greseliPermise: 2,
     numarIntrebari: 12,
     cdZile: 3,

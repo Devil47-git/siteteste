@@ -79,8 +79,8 @@ export const INTREBARI_BLS: Intrebare[] = [
     id: 7,
     intrebare:
       "Un pacient prezintă deformarea articulației cotului, durere intensă și mobilitate redusă, fără hemoragie externă. Ce echipament este destinat imobilizării membrului?",
-    optiuni: ["Atelă.", "Guler cervical.", "Garou.", "Corset toracic."],
-    raspunsCorect: "Atelă.",
+    optiuni: ["Bandaj triunghiular.", "Guler cervical.", "Garou.", "Corset toracic."],
+    raspunsCorect: "Bandaj triunghiular.",
   },
   {
     id: 8,

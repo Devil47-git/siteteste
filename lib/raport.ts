@@ -1,5 +1,5 @@
 import { getTest } from "./config";
-import { intrebariPentru, intrebareLa } from "./intrebari";
+import { totalIntrebari, intrebareLa } from "./intrebari";
 import { getWebhookAvatarUrl, postMessage, postWebhook } from "./discord";
 import { formatMs } from "./format";
 import { calculeazaDataCooldown } from "./sheets";
@@ -33,7 +33,7 @@ export async function trimiteRaport(
     const t = getTest(attempt.testId);
     if (!t) return false;
 
-  const total = intrebariPentru(attempt.testId).length;
+  const total = totalIntrebari(attempt.testId);
   const greseli = attempt.greseli ?? 0;
   const corecte = Math.max(0, total - greseli);
   const scor = attempt.scor ?? 0;

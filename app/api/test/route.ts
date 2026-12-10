@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getUser } from "@/lib/auth";
 import { getTest } from "@/lib/config";
 import { getJson, setJson, K } from "@/lib/store";
-import { ordineIntrebari, variantaCorecta, pozitieLaOriginal, optiuniAmestecate, intrebariPentru } from "@/lib/intrebari";
+import { ordineIntrebari, variantaCorecta, pozitieLaOriginal, optiuniAmestecate, intrebariPentru, totalIntrebari } from "@/lib/intrebari";
 import { finalizeazaAttempt } from "@/lib/tentativa";
 
 export const dynamic = "force-dynamic";
@@ -32,7 +32,7 @@ export async function GET(req: Request) {
     return NextResponse.json({ ok: false, mesaj: "Test inexistent." }, { status: 400 });
   }
   const ordine = ordineIntrebari(a.testId, a.id);
-  const total = intrebariPentru(a.testId).length;
+  const total = ordine.length;
 
   if (a.finalizat) {
     const corecte = a.corecte ?? (a.raspunsuri ?? []).filter((r: any) => r.corect).length;
@@ -113,7 +113,7 @@ export async function POST(req: Request) {
       scor: 0,
       corecte: a.corecte ?? 0,
       greseli: a.greseli,
-      total: intrebariPentru(a.testId).length,
+      total: totalIntrebari(a.testId),
       motiv: "anticheat",
       admis: false,
       picatLa: a.picatLa,
@@ -129,15 +129,15 @@ export async function POST(req: Request) {
       scor: a.scor,
       corecte: a.corecte ?? 0,
       greseli: a.greseli,
-      total: intrebariPentru(a.testId).length,
+      total: totalIntrebari(a.testId),
       motiv: "timp",
       admis: false,
-      picatLa: a.picatLa ?? intrebariPentru(a.testId).length,
+      picatLa: a.picatLa ?? totalIntrebari(a.testId),
     });
   }
 
   const ordine = ordineIntrebari(a.testId, a.id);
-  const total = intrebariPentru(a.testId).length;
+  const total = ordine.length;
 
   const v = body.varianta;
   if (typeof v !== "number" || v < 0) {

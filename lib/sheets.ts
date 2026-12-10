@@ -253,18 +253,15 @@ let cacheMembri: { timestamp: number; data: Map<string, MembruMedical> } | null 
 const CACHE_TTL_MS = 60 * 1000; // 1 minut cache
 
 function calculeazaPermisiuniTeste(callsignNum: number) {
-  const poateBLS = true;
-  const poateRadio = true;
-
-  if (callsignNum >= 600 && callsignNum < 700) {
-    return { poateSMULS: false, poateRezidentiat: false, poateBLS, poateRadio };
-  }
-  if (callsignNum >= 400 && callsignNum < 600) {
-    return { poateSMULS: true, poateRezidentiat: false, poateBLS, poateRadio };
-  }
-
-  // < 400 or >= 700 (standard tiers 300+, 200+, 100+, conducere)
-  return { poateSMULS: true, poateRezidentiat: true, poateBLS, poateRadio };
+  // Radio si BLS pot fi solicitate de oricine din departament.
+  // S.M.U.L.S: minim callsign 400+ (1..499, adica < 500)
+  // Rezidentiat: minim callsign 300+ (1..399, adica < 400)
+  return {
+    poateBLS: true,
+    poateRadio: true,
+    poateSMULS: callsignNum >= 1 && callsignNum < 500,
+    poateRezidentiat: callsignNum >= 1 && callsignNum < 400,
+  };
 }
 
 export type SheetCell = { v?: unknown; f?: string } | null;

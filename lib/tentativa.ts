@@ -1,5 +1,5 @@
 import { getTest, type TestId } from "./config";
-import { intrebariPentru } from "./intrebari";
+import { totalIntrebari } from "./intrebari";
 import { getJson, setJson, K } from "./store";
 import { getUser } from "./auth";
 import { trimiteRaport } from "./raport";
@@ -43,7 +43,7 @@ export async function finalizeazaAttempt(
     a.finalizat = true;
     a.motiv = motiv;
   }
-  const total = intrebariPentru(a.testId).length;
+  const total = totalIntrebari(a.testId);
   a.ultimaActiune = a.ultimaActiune ?? Date.now();
   const corecte = (a.raspunsuri ?? []).filter((r: any) => r.corect).length;
   a.corecte = corecte;

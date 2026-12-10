@@ -1,4 +1,5 @@
 import type { Intrebare } from "@/intrebari/tip";
+import { getTest } from "./config";
 import { INTREBARI_SMULS } from "@/intrebari/smuls";
 import { INTREBARI_REZIDENTIAT } from "@/intrebari/rezidentiat";
 import { INTREBARI_BLS } from "@/intrebari/bls";
@@ -25,6 +26,16 @@ export function intrebareValida(q: Intrebare): boolean {
 
 export function intrebariPentru(testId: string): Intrebare[] {
   return BANCOURI[testId] ?? [];
+}
+
+/** Numarul de intrebari rulate efectiv intr-o tentativa (poate fi mai mic decat banca totala). */
+export function totalIntrebari(testId: string): number {
+  const bankLen = intrebariPentru(testId).length;
+  const t = getTest(testId);
+  if (t && "numarIntrebari" in t && typeof t.numarIntrebari === "number") {
+    return Math.min(bankLen, t.numarIntrebari);
+  }
+  return bankLen;
 }
 
 /** Pozitiile intrebarilor problematice din banca (pentru /api/health). */
@@ -65,10 +76,12 @@ export function shuffleDeterministic<T>(arr: T[], seed: string): T[] {
 }
 
 export function ordineIntrebari(testId: string, attemptId: string): number[] {
-  return shuffleDeterministic(
+  const toate = shuffleDeterministic(
     intrebariPentru(testId).map((_, i) => i),
     `${attemptId}:${testId}`,
   );
+  const limita = totalIntrebari(testId);
+  return toate.slice(0, limita);
 }
 
 /**

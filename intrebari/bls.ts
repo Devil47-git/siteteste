@@ -4,139 +4,171 @@ export const INTREBARI_BLS: Intrebare[] = [
   {
     id: 1,
     intrebare:
-      "La fața locului găsești un pacient inconștient dar care respiră. Care este conduita corectă?",
+      "Ajungi la un pacient inconștient, fără leziuni traumatice evidente. În urma evaluării constați că acesta respiră normal. Care este conduita corespunzătoare?",
     optiuni: [
-      "Începi masajul cardiac imediat",
-      "Îl pui în poziția laterală de siguranță",
-      "Îi administrezi adrenalină 1 ml",
-      "Îl urci direct pe targă fără evaluare",
+      "Începerea compresiilor toracice și pregătirea defibrilatorului.",
+      "Imobilizarea membrelor și transportarea imediată.",
+      "Așezarea în poziția laterală de siguranță și monitorizarea pacientului.",
+      "Administrarea unui analgezic și așteptarea revenirii pacientului.",
     ],
-    raspunsCorect: "Îl pui în poziția laterală de siguranță",
+    raspunsCorect:
+      "Așezarea în poziția laterală de siguranță și monitorizarea pacientului.",
   },
   {
     id: 2,
-    intrebare: "În evaluarea inițială a pacientului, metoda P.A.S înseamnă:",
+    intrebare:
+      "În urma unui accident rutier, pacientul prezintă puls stabil, răni superficiale și suspiciune de traumatism cervical. Care este echipamentul specific destinat stabilizării zonei cervicale?",
     optiuni: [
-      "Privește, Ascultă, Simte",
-      "Puls, Aer, Saturație",
-      "Palpează, Ascultă, Susține",
-      "Presiune, Aer, Sistem",
+      "Guler cervical.",
+      "Atelă ghipsată pentru membrul superior.",
+      "Corset lombar.",
+      "Pătură termică.",
     ],
-    raspunsCorect: "Privește, Ascultă, Simte",
+    raspunsCorect: "Guler cervical.",
   },
   {
     id: 3,
     intrebare:
-      "La un pacient cu luxație de gleznă, care este primul gest corect după examinare?",
+      "În timpul evaluării unui pacient utilizezi metoda P.A.S. Care este scopul principal al acestei metode?",
     optiuni: [
-      "Administrare de antibiotice",
-      "Efectuarea manevrei de defibrilare",
-      "Aplicarea unei atele pentru imobilizare",
-      "Administrare de morfină intravenos",
+      "Identificarea fracturilor și evaluarea mobilității.",
+      "Determinarea tensiunii arteriale și a pulsului.",
+      "Evaluarea exclusivă a stării de conștiență.",
+      "Verificarea respirației pacientului.",
     ],
-    raspunsCorect: "Aplicarea unei atele pentru imobilizare",
+    raspunsCorect: "Verificarea respirației pacientului.",
   },
   {
     id: 4,
     intrebare:
-      "Într-un accident rutier cu pacient stabil, ce măsură este esențială înainte de transport?",
+      "În cadrul resuscitării cardio-respiratorii a unui pacient adult, fără cale aeriană avansată, care este raportul standard dintre compresiile toracice și ventilații?",
     optiuni: [
-      "Administrare de adrenalină",
-      "Începerea resuscitării cardio-pulmonare",
-      "Administrare de hidrocortizon 500 mg",
-      "Aplicarea gulerului cervical",
+      "15 compresii și 2 ventilații.",
+      "30 de compresii și 2 ventilații.",
+      "30 de compresii și 4 ventilații.",
+      "20 de compresii și 2 ventilații.",
     ],
-    raspunsCorect: "Aplicarea gulerului cervical",
+    raspunsCorect: "30 de compresii și 2 ventilații.",
   },
   {
     id: 5,
     intrebare:
-      "La un pacient în stop cardio-respirator, protocolul corect de resuscitare este:",
+      "În timpul pregătirii defibrilatorului, un coleg poziționează electrozii. Care dintre următoarele poziționări este corectă pentru configurația antero-laterală?",
     optiuni: [
-      "15 compresii toracice + 1 ventilație",
-      "30 compresii toracice + 2 ventilații",
-      "10 compresii toracice + 5 ventilații",
-      "Doar ventilații, fără masaj cardiac",
+      "Sub clavicula stângă și sub axila dreaptă.",
+      "Sub ambele clavicule.",
+      "Sub clavicula dreaptă și lateral, sub axila stângă.",
+      "În centrul sternului și în zona abdominală.",
     ],
-    raspunsCorect: "30 compresii toracice + 2 ventilații",
+    raspunsCorect: "Sub clavicula dreaptă și lateral, sub axila stângă.",
   },
   {
     id: 6,
     intrebare:
-      "La un pacient implicat într-un accident rutier, observi răni deschise cu sângerare. Care este conduita corectă?",
+      "Defibrilatorul automat începe analiza ritmului cardiac, însă un coleg continuă să atingă pacientul. Cum trebuie să procedezi?",
     optiuni: [
-      "Cureți, dezinfectezi și pansezi rana",
-      "Aplici direct o atelă ghipsată",
-      "Administrezi morfină pentru durere",
-      "Îl urci pe targă fără să atingi rănile",
+      "Permiți continuarea contactului până când aparatul recomandă șocul.",
+      "Oprești definitiv defibrilatorul și începi transportul.",
+      "Permiți contactul dacă medicul poartă mănuși.",
+      "Soliciți întreruperea contactului cu pacientul pe durata analizei și a eventualului șoc.",
     ],
-    raspunsCorect: "Cureți, dezinfectezi și pansezi rana",
+    raspunsCorect:
+      "Soliciți întreruperea contactului cu pacientul pe durata analizei și a eventualului șoc.",
   },
   {
     id: 7,
-    intrebare: "În cazul arsurilor, tratamentul corect inițial este:",
-    optiuni: [
-      "Administrare de morfină și monitorizare",
-      "Defibrilare și masaj cardiac",
-      "Aplicare de Dermazin și folie pentru arsuri",
-      "Administrare de antibiotice imediat",
-    ],
-    raspunsCorect: "Aplicare de Dermazin și folie pentru arsuri",
+    intrebare:
+      "Un pacient prezintă deformarea articulației cotului, durere intensă și mobilitate redusă, fără hemoragie externă. Ce echipament este destinat imobilizării membrului?",
+    optiuni: ["Atelă.", "Guler cervical.", "Garou.", "Corset toracic."],
+    raspunsCorect: "Atelă.",
   },
   {
     id: 8,
-    intrebare: "Pacient cu căi respiratorii blocate și fără puls. Care este primul pas?",
+    intrebare:
+      "În urma unui incident, un pacient prezintă arsuri pe mai multe regiuni ale corpului. Care dintre următoarele echipamente este destinat în mod specific protejării pacientului ars în timpul transportului, conform inventarului departamentului?",
     optiuni: [
-      "Administrare de adrenalină",
-      "Eliberarea căilor respiratorii și CPR",
-      "Poziție laterală de siguranță",
-      "Curățarea zonei cu betadină",
+      "Corset medical.",
+      "Pătură pentru arși.",
+      "Atelă ghipsată.",
+      "Guler cervical.",
     ],
-    raspunsCorect: "Eliberarea căilor respiratorii și CPR",
+    raspunsCorect: "Pătură pentru arși.",
   },
   {
     id: 9,
-    intrebare: "În șoc anafilactic, tratamentul corect de primă linie este:",
+    intrebare:
+      "Un pacient prezintă inflamarea feței, dificultăți respiratorii și antecedente de alergii. Care este suspiciunea medicală prioritară?",
     optiuni: [
-      "Administrare de Morfină",
-      "Administrare de Adrenalină / Hidrocortizon",
-      "Administrare de Antibiotic",
-      "Administrare de Voltaren sau Paracetamol",
+      "Anemie severă.",
+      "Hipertensiune arterială.",
+      "Luxație cervicală.",
+      "Reacție anafilactică.",
     ],
-    raspunsCorect: "Administrare de Adrenalină / Hidrocortizon",
+    raspunsCorect: "Reacție anafilactică.",
   },
   {
     id: 10,
-    intrebare: "La dureri insupportabile post-traumatice, ce medicație este indicată?",
+    intrebare:
+      "Conform listei de medicamente din ghidul Departamentului Medical, care dintre următoarele asocieri este integral corectă?",
     optiuni: [
-      "Administrare de Morfină intravenos",
-      "Administrare de Vitamina C",
-      "Administrare de Paracetamol simplu",
-      "Administrare de Strepsils",
+      "Antiemetix – vărsături; Respirax – tuse; Cardipax – probleme cardiace.",
+      "Antiemetix – tuse; Respirax – leșin; Cardipax – vărsături.",
+      "Equilibrix – probleme cardiace; Cardipax – leșin; Respirax – vărsături.",
+      "Respirax – probleme cardiace; Antiemetix – leșin; Equilibrix – tuse.",
     ],
-    raspunsCorect: "Administrare de Morfină intravenos",
+    raspunsCorect:
+      "Antiemetix – vărsături; Respirax – tuse; Cardipax – probleme cardiace.",
   },
   {
     id: 11,
     intrebare:
-      "În cazul unui pacient înecat aflat în stop cardio-respirator, ce trebuie să observi în timpul resuscitării?",
-    optiuni: [
-      "Creșterea tensiunii arteriale",
-      "Scăderea bruscă a temperaturii",
-      "Eliminarea apei din căile respiratorii",
-      "Apariția reflexului de durere",
-    ],
-    raspunsCorect: "Eliminarea apei din căile respiratorii",
+      "Conform ghidului Departamentului Medical, care dintre următoarele este asociat stărilor de leșin?",
+    optiuni: ["Cardipax.", "Antiemetix.", "Equilibrix.", "Respirax."],
+    raspunsCorect: "Equilibrix.",
   },
   {
     id: 12,
-    intrebare: "Naloxona este utilizată în:",
+    intrebare:
+      "Un pacient prezintă semne specifice unei intoxicații cu opioide. Care dintre următoarele medicamente antagonizează efectele opioidelor?",
+    optiuni: ["Hidrocortizon.", "Naloxonă.", "Diclofenac sodic.", "Maltofer."],
+    raspunsCorect: "Naloxonă.",
+  },
+  {
+    id: 13,
+    intrebare:
+      "În timpul efectuării unei radiografii în cadrul spitalului, care este succesiunea corectă a etapelor?",
     optiuni: [
-      "Intoxicații cu substanțe interzise",
-      "Intoxicații cu medicamente",
-      "Arsuri de gradul III",
-      "Fracturi deschise de membru",
+      "Interpretarea rezultatelor → poziționarea pacientului → scanarea → comunicarea rezultatelor.",
+      "Poziționarea pacientului → imprimarea rezultatelor → scanarea → interpretarea.",
+      "Scanarea → poziționarea pacientului → interpretarea → comunicarea rezultatelor.",
+      "Pregătirea și poziționarea pacientului → scanarea → interpretarea rezultatelor → comunicarea rezultatelor.",
     ],
-    raspunsCorect: "Intoxicații cu substanțe interzise",
+    raspunsCorect:
+      "Pregătirea și poziționarea pacientului → scanarea → interpretarea rezultatelor → comunicarea rezultatelor.",
+  },
+  {
+    id: 14,
+    intrebare:
+      "În cadrul procedurii de internare, trebuie efectuate următoarele acțiuni:\n1. Solicitarea actului de identitate.\n2. Completarea fișei de internare.\n3. Returnarea actului de identitate.\n4. Solicitarea semnării documentelor și îndrumarea pacientului către salon.\nCare este ordinea corectă, conform procedurii interne?",
+    optiuni: [
+      "1 → 2 → 3 → 4.",
+      "1 → 4 → 2 → 3.",
+      "2 → 1 → 4 → 3.",
+      "1 → 3 → 4 → 2.",
+    ],
+    raspunsCorect: "1 → 2 → 3 → 4.",
+  },
+  {
+    id: 15,
+    intrebare:
+      "În cadrul unui BK sunt identificați patru pacienți care necesită acordarea trusei medicale:\n• Un civil.\n• Un polițist.\n• Un cadru medical.\n• Un al doilea civil.\nConform procedurii operaționale speciale pentru BK din regulamentul intern al Departamentului Medical, care este ordinea de intervenție?",
+    optiuni: [
+      "Polițistul, cadrul medical și ulterior civilii, utilizând trusa avansată.",
+      "Cadrul medical, polițistul și ulterior civilii, acordând rapid trusa medicală.",
+      "Civilii, polițistul și ulterior cadrul medical, efectuând procedura medicală completă.",
+      "Cadrul medical, civilii și ulterior polițistul, utilizând trusa avansată.",
+    ],
+    raspunsCorect:
+      "Cadrul medical, polițistul și ulterior civilii, acordând rapid trusa medicală.",
   },
 ];

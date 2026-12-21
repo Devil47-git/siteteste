@@ -61,9 +61,9 @@ export const TESTS = [
     id: "mdt",
     nume: "MDT",
     descriere: "Testul teoretic pentru cunoștințe MDT",
-    timpSecunde: 300,
+    timpSecunde: 150,
     greseliPermise: 2,
-    numarIntrebari: 12,
+    numarIntrebari: 15,
     cdZile: 3,
   },
 ] as const;

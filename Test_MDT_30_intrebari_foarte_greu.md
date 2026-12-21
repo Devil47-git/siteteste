@@ -300,10 +300,10 @@ D. Toate afirmațiile.
 
 Patru cadre medicale trebuie să suporte integral costul cooldown-ului MDT, conform ghidului. Care este durata individuală și costul total cumulat?
 
-A. 3 zile pentru fiecare și 40.000 $ în total.  
-B. 4 zile pentru fiecare și 120.000 $ în total.  
-C. 3 zile pentru fiecare și 120.000 $ în total.  
-D. 3 zile pentru fiecare și 90.000 $ în total.
+A. 3 zile pentru fiecare și 30.000 $ în total.  
+B. 3 zile pentru fiecare și 60.000 $ în total.  
+C. 3 zile pentru fiecare și 90.000 $ în total.  
+D. 3 zile pentru fiecare și 120.000 $ în total.
 
 ### Întrebarea 30
 

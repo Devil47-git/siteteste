@@ -88,9 +88,9 @@ export function ordineIntrebari(testId: string, attemptId: string): number[] {
 
 /**
  * Returneaza optiunile intrebarii amestecate si pozitia raspunsului corect.
- * Shuffle-ul e determinist pe baza attemptId + indicele intrebarii, deci:
+ * Totul e determinist pe baza attemptId + indexul intrebarii in banca, deci:
  *  - la aceeasi intrebare, optiunile au mereu aceeasi ordine (reload nu schimba nimic),
- *  - intre doua teste diferite, raspunsul corect cade in pozitii diferite.
+ *  - intre doua tentative diferite, ordinea variantelor si pozitia raspunsului corect difera.
  */
 export function optiuniAmestecate(
   testId: string,
@@ -102,7 +102,12 @@ export function optiuniAmestecate(
   return { optiuni: p.elemente.map((e) => e.text), indexCorect: p.pozCorect };
 }
 
-/** Permutarea optiunilor unei intrebari, pastrand indicii originali. */
+/** Permutarea optiunilor unei intrebari, pastrand indicii originali.
+ *
+ * Ordinea variantelor este amestecata, iar pozitia raspunsului corect este
+ * aleasa dintr-o distributie uniforma pe variante, ca sa nu se poata ghici
+ * raspunsul dupa o pozitie fixa.
+ */
 function permutare(
   testId: string,
   index: number,
@@ -115,15 +120,66 @@ function permutare(
 
   const etichete = q.optiuni.map((text, i) => ({ text, i }));
   const amestecate = shuffleDeterministic(etichete, `${attemptId}:${testId}:opt:${index}`);
-  const poz = amestecate.length
-    ? hashInt(`${attemptId}:${testId}:poz:${index}`) % amestecate.length
-    : 0;
+
+  // Pozitia afisata a raspunsului corect: aleatorie dar fara a repeta
+  // consecutiv aceeasi pozitie, ca variantele sa alterneze constant.
+  // `index` e indexul intrebarii in banca; pozitia ei in tentativa se afla
+  // din ordinea intrebarilor.
+  const pozAlesa = alegePozCorect(amestecate.length, index, attemptId, testId);
 
   const baza = amestecate.findIndex((e) => e.i === corect);
   if (baza < 0) return null;
   const element = amestecate.splice(baza, 1)[0];
-  amestecate.splice(poz, 0, element);
-  return { elemente: amestecate, pozCorect: poz };
+  amestecate.splice(pozAlesa, 0, element);
+  return { elemente: amestecate, pozCorect: pozAlesa };
+}
+
+/**
+ * Alege pozitia raspunsului corect pentru intrebarea `indexBanca` din tentativa
+ * cu `attemptId`. Distribuie raspunsurile uniform pe variante, iar doua intrebari
+ * consecutive nu primesc niciodata aceeasi pozitie corecta (variantele "se
+ * alterneaza constant").
+ */
+function alegePozCorect(
+  numarVariante: number,
+  indexBanca: number,
+  attemptId: string,
+  testId: string,
+): number {
+  if (numarVariante <= 1) return 0;
+  const rnd = seedRng(`${attemptId}:${testId}:poz-intrebare`);
+  const ordine = ordineIntrebari(testId, attemptId);
+  const pozitie = ordine.indexOf(indexBanca);
+  if (pozitie < 0) return 0;
+
+  let precedenta = -1;
+  let ales = -1;
+  for (let p = 0; p <= pozitie; p++) {
+    const qIdx = ordine[p];
+    const n = intrebareLa(testId, qIdx)?.optiuni.length ?? numarVariante;
+    const val = alege(rnd, n, precedenta);
+    if (p === pozitie) ales = val;
+    precedenta = val;
+  }
+  return ales >= 0 ? ales : 0;
+}
+
+/** PRNG determinist (mulberry32) dintr-un seed text. */
+function seedRng(seed: string): () => number {
+  let h = hashInt(seed) || 1;
+  return () => {
+    h += 0x6d2b79f5;
+    let t = h;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Alege o pozitie uniforma diferita de precedenta, pentru alternanta continua. */
+function alege(rnd: () => number, n: number, precedenta: number): number {
+  const disponibile = [...Array(n).keys()].filter((k) => k !== precedenta);
+  return disponibile[Math.floor(rnd() * disponibile.length)];
 }
 
 /**

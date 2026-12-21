@@ -3,353 +3,379 @@ import type { Intrebare } from "./tip";
 export const INTREBARI_MDT: Intrebare[] = [
   {
     id: 1,
-    intrebare: "Care sunt condițiile necesare pentru accesarea MDT-ului?",
+    intrebare:
+      "Analizează următoarele afirmații:\n1. Tableta MDT costă 2.500 $.\n2. MDT se accesează prin tasta DELETE, fiind ON-DUTY și având tableta asupra ta.\n3. Comanda /m poate fi utilizată în paralel cu chatul MDT.\n4. Certificările din vechiul MDT sunt transferate automat.\n\nCare dintre afirmații sunt corecte?",
     optiuni: [
-      "Medicul trebuie să se afle în spital și să apese INSERT.",
-      "Medicul trebuie să fie ON-DUTY, să dețină tableta MDT și să apese DELETE.",
-      "Medicul trebuie să facă parte dintr-un echipaj și să utilizeze /m.",
-      "Medicul trebuie să dețină minimum gradul de Medic Stagiar.",
+      "1, 2 și 3.",
+      "2 și 4.",
+      "1 și 2.",
+      "1, 3 și 4.",
     ],
-    raspunsCorect:
-      "Medicul trebuie să fie ON-DUTY, să dețină tableta MDT și să apese DELETE.",
+    raspunsCorect: "1 și 2.",
   },
   {
     id: 2,
     intrebare:
-      "Ce se întâmplă cu fișele, certificările și indicativele din vechiul MDT?",
+      "Un medic creează un echipaj special pentru care deține certificarea necesară, dar dorește să utilizeze un indicativ diferit de cel generat de MDT. Cum trebuie să procedeze?",
     optiuni: [
-      "Se transferă automat la prima conectare.",
-      "Se transferă exclusiv certificările și indicativele.",
-      "Se transferă după aprobarea conducerii.",
-      "Nu se transferă, noul sistem pornind de la zero.",
+      "Utilizează indicativul personal.",
+      "Utilizează indicativul generat automat pentru unitatea selectată.",
+      "Modifică indicativul dacă echipajul are minimum doi membri.",
+      "Utilizează indicativul avut în vechiul MDT.",
     ],
-    raspunsCorect: "Nu se transferă, noul sistem pornind de la zero.",
+    raspunsCorect: "Utilizează indicativul generat automat pentru unitatea selectată.",
   },
   {
     id: 3,
     intrebare:
-      "Un medic nu are niciun coleg disponibil pentru formarea unui echipaj. Cum procedează?",
+      "Un Medic Rezident și un Brancardier M-600 nu au colegi disponibili pentru formarea unor echipaje. Cum trebuie să procedeze?",
     optiuni: [
-      "Formează un echipaj individual, cu excepția gradului M-600.",
-      "Preia apeluri fără echipaj.",
-      "Rămâne în spital până la sosirea unui coleg.",
-      "Solicită aprobarea unui Medic Primar pentru echipaj individual.",
+      "Ambii formează echipaje individuale.",
+      "Ambii rămân fără echipaj.",
+      "Brancardierul formează echipaj individual, iar Rezidentul rămâne în spital.",
+      "Rezidentul formează echipaj individual, iar Brancardierul rămâne în spital fără echipaj.",
     ],
-    raspunsCorect: "Formează un echipaj individual, cu excepția gradului M-600.",
+    raspunsCorect:
+      "Rezidentul formează echipaj individual, iar Brancardierul rămâne în spital fără echipaj.",
   },
   {
     id: 4,
-    intrebare: "Care este procedura corectă înaintea preluării unui apel?",
+    intrebare:
+      "Un echipaj preia un apel, contactează apelantul și verifică ulterior distanța până la intervenție. Ce procedură a fost încălcată?",
     optiuni: [
-      "Preluarea apelului, deplasarea și verificarea ulterioară a locației.",
-      "Contactarea apelantului, închiderea apelului și verificarea GPS-ului.",
-      "Verificarea locației pe GPS, preluarea apelului și contactarea telefonică a apelantului.",
-      "Preluarea apelului fără verificarea distanței.",
+      "Verificarea proximității apelului pe GPS înainte de preluare.",
+      "Contactarea apelantului înainte de preluare.",
+      "Solicitarea aprobării unui superior.",
+      "Întocmirea fișei înainte de deplasare.",
     ],
-    raspunsCorect:
-      "Verificarea locației pe GPS, preluarea apelului și contactarea telefonică a apelantului.",
+    raspunsCorect: "Verificarea proximității apelului pe GPS înainte de preluare.",
   },
   {
     id: 5,
     intrebare:
-      "Ce taste se utilizează pentru acceptarea sau refuzarea unui apel alocat?",
+      "Un echipaj disponibil primește un apel alocat de un cadru medical autorizat, dar preferă să continue patrularea. Care afirmație este corectă?",
     optiuni: [
-      "Y pentru acceptare și N pentru refuzare.",
-      "ENTER pentru acceptare și DELETE pentru refuzare.",
-      "F pentru acceptare și G pentru refuzare.",
-      "N pentru acceptare și Y pentru refuzare.",
+      "Poate refuza deoarece apelul nu a fost preluat voluntar.",
+      "Poate refuza dacă toți membrii sunt de acord.",
+      "Nu poate refuza fără un motiv bine întemeiat.",
+      "Poate refuza dacă există alte echipaje disponibile.",
     ],
-    raspunsCorect: "Y pentru acceptare și N pentru refuzare.",
+    raspunsCorect: "Nu poate refuza fără un motiv bine întemeiat.",
   },
   {
     id: 6,
     intrebare:
-      "La același apel sunt tratați trei pacienți. Cum se întocmesc fișele?",
+      "Un echipaj format din trei medici tratează patru pacienți la același apel. Cum trebuie întocmită documentația?",
     optiuni: [
-      "O singură fișă pentru toți pacienții.",
-      "O fișă pentru pacientul cu leziunile cele mai grave.",
-      "Două fișe, una pentru tratamente și una pentru facturare.",
-      "Câte o fișă separată pentru fiecare pacient, cu procedurile aferente.",
+      "Trei fișe, câte una pentru fiecare medic.",
+      "Patru fișe separate, asociate apelului, cu pacienții, colegii participanți și tratamentele aferente.",
+      "O singură fișă cu toți pacienții și medicii.",
+      "Douăsprezece fișe, câte una pentru fiecare combinație medic-pacient.",
     ],
     raspunsCorect:
-      "Câte o fișă separată pentru fiecare pacient, cu procedurile aferente.",
+      "Patru fișe separate, asociate apelului, cu pacienții, colegii participanți și tratamentele aferente.",
   },
   {
     id: 7,
-    intrebare: "Cum se caută certificatul medical nr. 0912?",
-    optiuni: ["F:0912", "C:0912", "N:0912", "NR:0912"],
-    raspunsCorect: "C:0912",
+    intrebare:
+      "Un medic dorește să identifice o fișă de intervenție cu numărul 4512, o notă medicală cu numărul 331 și un certificat cu numărul 0912.\n\nCare este combinația corectă?",
+    optiuni: [
+      "NR:4512 / N:331 / F:0912.",
+      "F:4512 / C:331 / N:0912.",
+      "C:4512 / NR:331 / F:0912.",
+      "F:4512 / N:331 / C:0912.",
+    ],
+    raspunsCorect: "F:4512 / N:331 / C:0912.",
   },
   {
     id: 8,
     intrebare:
-      "Medicul nu are timp să finalizeze fișa la intervenție. Cum procedează?",
+      "Un medic nu poate finaliza fișa unei intervenții deoarece trebuie să gestioneze o altă situație urgentă. Care este procedura conformă?",
     optiuni: [
-      "Renunță la fișă.",
-      "Trimite fișa incompletă, fără datele pacientului.",
-      "Salvează ca Draft sau completează ulterior, asigurându-se că a salvat datele pacientului.",
-      "Solicită pacientului să vină la spital pentru întocmirea fișei.",
+      "Salvează datele pacientului și păstrează fișa ca Draft sau o completează ulterior, menținând asocierea cu apelul.",
+      "Trimite fișa incompletă pentru a genera factura.",
+      "Înlocuiește fișa cu o notă medicală.",
+      "Renunță la fișă dacă intervenția a fost finalizată.",
     ],
     raspunsCorect:
-      "Salvează ca Draft sau completează ulterior, asigurându-se că a salvat datele pacientului.",
+      "Salvează datele pacientului și păstrează fișa ca Draft sau o completează ulterior, menținând asocierea cu apelul.",
   },
   {
     id: 9,
-    intrebare: "Cine poate aproba și edita fișele medicale?",
+    intrebare:
+      "Analizează următoarele afirmații:\n1. Fișele brancardierilor sunt supuse verificării.\n2. Fișele asistenților sunt supuse verificării.\n3. Verificarea acestora este efectuată de un Medic Primar sau un grad superior.\n4. Orice medic poate aproba și edita fișele colegilor.\n\nCare afirmații sunt corecte?",
     optiuni: [
-      "Orice cadru medical cu BLS.",
-      "Exclusiv Directorul General.",
-      "Orice medic din echipaj.",
-      "Cadrele medicale de grad 100+.",
+      "1 și 4.",
+      "2, 3 și 4.",
+      "1, 2 și 3.",
+      "Toate afirmațiile.",
     ],
-    raspunsCorect: "Cadrele medicale de grad 100+.",
+    raspunsCorect: "1, 2 și 3.",
   },
   {
     id: 10,
     intrebare:
-      "Care este valabilitatea certificatului medical pentru permisul de port-armă?",
-    optiuni: ["30 de zile.", "15 zile.", "60 de zile.", "90 de zile."],
-    raspunsCorect: "30 de zile.",
+      "Un pacient a trecut testul psihologic pentru permisul de port-armă, însă nu a efectuat examinarea clinică. Cum trebuie procedat?",
+    optiuni: [
+      "Se eliberează certificatul cu valabilitate redusă.",
+      "Se efectuează și examinarea clinică înaintea eliberării certificatului.",
+      "Se eliberează certificatul dacă rezultatul psihologic este favorabil.",
+      "Se eliberează certificatul și se programează ulterior examinarea clinică.",
+    ],
+    raspunsCorect:
+      "Se efectuează și examinarea clinică înaintea eliberării certificatului.",
   },
   {
     id: 11,
     intrebare:
-      "Unde se păstrează rezultatele testelor psihologice pentru permisul de port-armă?",
+      "Un pacient prezintă un nivel de stres de 85% și primește Stresocalmin. Care dintre următoarele înregistrări respectă integral procedura?",
     optiuni: [
-      "Exclusiv pe Discord.",
-      "Pe Discord și în MDT.",
-      "Exclusiv în MDT.",
-      "Într-un document separat transmis conducerii.",
+      "Fișă Consultație, cu procentul de stres în narativ.",
+      "Notă medicală intitulată Stresocalmin, fără dată și oră.",
+      "Fișă Control, cu data, ora și procentul de stres.",
+      "Notă medicală cu denumirea Stresocalmin, data și ora în titlu, iar în detalii informațiile administrării și procentul de stres.",
     ],
-    raspunsCorect: "Exclusiv în MDT.",
+    raspunsCorect:
+      "Notă medicală cu denumirea Stresocalmin, data și ora în titlu, iar în detalii informațiile administrării și procentul de stres.",
   },
   {
     id: 12,
-    intrebare: "Cum se înregistrează administrarea Stresocalminului?",
+    intrebare:
+      "Un medic efectuează o consultație pentru operație facială. Care este singura procedură integral corectă?",
     optiuni: [
-      "Fișă de tip Teren.",
-      "Notă medicală în profilul pacientului, cu denumirea, data, ora, detaliile administrării și procentul de stres.",
-      "Certificat medical valabil 30 de zile.",
-      "Fișă de tip Control, fără procentul de stres.",
+      "Fișă Consultație în MDT, fără taxe suplimentare, și evidență pe Discord cu numele medicului, funcția, CNP-ul pacientului și dovada fișei.",
+      "Fișă Consultație cu taxe suplimentare, fără evidență pe Discord.",
+      "Notă medicală în MDT și evidență pe Discord.",
+      "Fișă Control fără taxe suplimentare și evidență exclusiv în MDT.",
     ],
     raspunsCorect:
-      "Notă medicală în profilul pacientului, cu denumirea, data, ora, detaliile administrării și procentul de stres.",
+      "Fișă Consultație în MDT, fără taxe suplimentare, și evidență pe Discord cu numele medicului, funcția, CNP-ul pacientului și dovada fișei.",
   },
   {
     id: 13,
-    intrebare: "Care este procedura privind evidența operației faciale?",
+    intrebare:
+      "Un Medic Rezident a acumulat 85 de minute de pontaj, un Medic Specialist 65 de minute, un Asistent Medical 105 minute și un Medic Chirurg 45 de minute.\n\nCâte minute mai trebuie să efectueze împreună pentru îndeplinirea normelor individuale?",
     optiuni: [
-      "Exclusiv MDT, cu taxe suplimentare.",
-      "Fișă de tip Teren transmisă pe Discord.",
-      "Exclusiv notă medicală.",
-      "Fișă de tip Consultație, fără taxe suplimentare în MDT, și evidență pe Discord.",
+      "45 de minute.",
+      "50 de minute.",
+      "60 de minute.",
+      "75 de minute.",
     ],
-    raspunsCorect:
-      "Fișă de tip Consultație, fără taxe suplimentare în MDT, și evidență pe Discord.",
+    raspunsCorect: "60 de minute.",
   },
   {
     id: 14,
     intrebare:
-      "Care asociere privind norma minimă zilnică de pontaj este corectă?",
+      "Un echipaj format din patru medici se află în patrulare. Unul dintre membri trebuie să efectueze o admitere, iar ceilalți continuă activitatea. Ce obligații are medicul respectiv?",
     optiuni: [
-      "Brancardier 120; Rezident 100; Specialist 80; Chirurg 60 minute.",
-      "Brancardier 100; Rezident 120; Specialist 60; Chirurg 80 minute.",
-      "Brancardier 120; Rezident 80; Specialist 100; Chirurg 60 minute.",
-      "Brancardier 100; Rezident 80; Specialist 60; Chirurg 40 minute.",
+      "Rămâne în echipaj și își modifică doar statusul.",
+      "Părăsește temporar echipajul și își setează statusul Ocupat până la finalizarea admiterii.",
+      "Părăsește echipajul, dar rămâne Disponibil.",
+      "Închide MDT-ul fără să părăsească echipajul.",
     ],
     raspunsCorect:
-      "Brancardier 120; Rezident 100; Specialist 80; Chirurg 60 minute.",
+      "Părăsește temporar echipajul și își setează statusul Ocupat până la finalizarea admiterii.",
   },
   {
     id: 15,
     intrebare:
-      "Un membru al unui echipaj de trei persoane trebuie să efectueze o admitere. Cum procedează?",
+      "Care dintre următoarele asocieri între informațiile afișate și secțiunile MDT este integral corectă?",
     optiuni: [
-      "Rămâne în echipaj, Disponibil.",
-      "Rămâne în echipaj și cere colegilor să nu preia apeluri.",
-      "Părăsește temporar echipajul și setează statusul Ocupat până la finalizarea admiterii.",
-      "Închide MDT-ul fără modificarea statusului.",
+      "Overview – alergii; Activitate – apeluri nepreluate; Notificări – pontaj.",
+      "Overview – certificate expirate; Activitate – echipaje disponibile; Notificări – tratamente.",
+      "Overview – pontaj individual; Activitate – caziere; Notificări – facturi.",
+      "Overview – apeluri active, pacienți tratați și medici ON-DUTY; Activitate – statistici personale din ultima săptămână; Notificări – notificări generale și apeluri recente.",
     ],
     raspunsCorect:
-      "Părăsește temporar echipajul și setează statusul Ocupat până la finalizarea admiterii.",
+      "Overview – apeluri active, pacienți tratați și medici ON-DUTY; Activitate – statistici personale din ultima săptămână; Notificări – notificări generale și apeluri recente.",
   },
   {
     id: 16,
-    intrebare: "Care asociere a codurilor de urgență este corectă?",
+    intrebare:
+      "Un medic trebuie să solicite întăriri, fără a se afla personal în pericol. Ulterior, situația evoluează și medicul se află în pericol.\n\nCare este succesiunea corectă a codurilor?",
     optiuni: [
-      "Cod 5 – Întăriri; Cod 78 – Medic în pericol.",
-      "Cod 5 – Medic în pericol; Cod 78 – Solicitare de întăriri.",
-      "Cod 5 – Echipaj indisponibil; Cod 78 – Apel finalizat.",
-      "Cod 5 – Pacient inconștient; Cod 78 – Transport la spital.",
+      "Cod 78, urmat de Cod 5.",
+      "Cod 5, urmat de Cod 78.",
+      "Cod 5 în ambele situații.",
+      "Cod 78 în ambele situații.",
     ],
-    raspunsCorect: "Cod 5 – Medic în pericol; Cod 78 – Solicitare de întăriri.",
+    raspunsCorect: "Cod 78, urmat de Cod 5.",
   },
   {
     id: 17,
     intrebare:
-      "Dacă pacientul nu este găsit după nume, cum poate fi căutat?",
+      "Analizează următoarele afirmații privind Harta Live:\n1. Există filtre pentru echipaje medicale și apeluri active.\n2. Există opțiunea Centrează pe mine.\n3. Gradele 100+ beneficiază de informații suplimentare, inclusiv echipaje și coduri 5.\n4. Toate gradele beneficiază de aceeași vizualizare.\n\nCare afirmații sunt corecte?",
     optiuni: [
-      "După numele ultimului medic.",
-      "După locația ultimei intervenții.",
-      "Prin crearea unui profil nou.",
-      "După numărul de telefon.",
+      "1 și 4.",
+      "2 și 3.",
+      "1, 2 și 3.",
+      "Toate afirmațiile.",
     ],
-    raspunsCorect: "După numărul de telefon.",
+    raspunsCorect: "1, 2 și 3.",
   },
   {
     id: 18,
-    intrebare: "Care sunt cele trei tipuri de fișe de intervenție?",
+    intrebare:
+      "Un medic identifică pacientul după nume, dar dorește să verifice istoricul medical, obligațiile financiare și documentele emise.\n\nCare dintre următoarele categorii sunt disponibile în profilul pacientului?",
     optiuni: [
-      "Teren, Consultație și Control.",
-      "Urgență, Transport și Internare.",
-      "Consultație, Certificat și Notă Medicală.",
-      "Teren, Farmacie și Operație.",
+      "Exclusiv alergii, afecțiuni și tratamente.",
+      "Alergii, afecțiuni, tratamente, contacte de urgență, note medicale, caziere active, fișe, facturi și certificate.",
+      "Exclusiv fișe, certificate și facturi.",
+      "Exclusiv informațiile introduse de medicul care efectuează căutarea.",
     ],
-    raspunsCorect: "Teren, Consultație și Control.",
+    raspunsCorect:
+      "Alergii, afecțiuni, tratamente, contacte de urgență, note medicale, caziere active, fișe, facturi și certificate.",
   },
   {
     id: 19,
     intrebare:
-      "Ce se întâmplă dacă pacientul nu are fonduri pentru tratament?",
+      "Un pacient nu dispune de bani suficienți nici asupra sa, nici în contul bancar, pentru achitarea tratamentului. Care este consecința în MDT?",
     optiuni: [
-      "Medicul anulează fișa.",
-      "Medicul suportă costul.",
-      "Pacientul rămâne dator spitalului și achită la următoarea intrare pe server.",
-      "Fișa este salvată automat ca Draft.",
+      "Fișa este respinsă automat.",
+      "Medicul trebuie să elimine tratamentele neplătite.",
+      "Factura este anulată și trebuie emisă manual.",
+      "Pacientul rămâne dator spitalului și va achita suma la următoarea intrare pe server.",
     ],
     raspunsCorect:
-      "Pacientul rămâne dator spitalului și achită la următoarea intrare pe server.",
+      "Pacientul rămâne dator spitalului și va achita suma la următoarea intrare pe server.",
   },
   {
     id: 20,
     intrebare:
-      "Ce condiții trebuie respectate la crearea unui echipaj S.M.U.L.S.?",
+      "Care dintre următoarele succesiuni respectă ordinea etapelor de completare a unei fișe, conform ghidului MDT?",
     optiuni: [
-      "Orice indicativ, indiferent de certificări.",
-      "Certificarea corespunzătoare și indicativul atribuit automat de MDT.",
-      "Indicativ nou solicitat pe Discord la fiecare tură.",
-      "Este suficientă tableta MDT.",
+      "Tip intervenție → pacient → colegi → locație → triaj → narativ → tratamente → salvare sau trimitere.",
+      "Pacient → tratamente → narativ → tip intervenție → triaj → locație → colegi.",
+      "Tip intervenție → pacient → narativ → tratamente → triaj → colegi → locație.",
+      "Tip intervenție → locație → tratamente → pacient → narativ → triaj → colegi.",
     ],
     raspunsCorect:
-      "Certificarea corespunzătoare și indicativul atribuit automat de MDT.",
+      "Tip intervenție → pacient → colegi → locație → triaj → narativ → tratamente → salvare sau trimitere.",
   },
   {
     id: 21,
-    intrebare: "Ce informație NU este afișată în Overview?",
+    intrebare:
+      "Un medic dorește să efectueze următoarele trei acțiuni: emiterea unui certificat nou, programarea unei examinări viitoare și identificarea certificatelor care nu mai sunt valabile.\n\nCare este combinația corectă?",
     optiuni: [
-      "Numărul apelurilor active.",
-      "Numărul pacienților tratați.",
-      "Numărul medicilor ON-DUTY.",
-      "Lista completă a alergiilor fiecărui pacient.",
+      "Fișă Nouă / Programări / Respinse.",
+      "Certificat Nou / Dispecer / Închise.",
+      "Examinare Nouă / Programează / Expirate.",
+      "Acțiune Rapidă / Examinare Nouă / Valabile.",
     ],
-    raspunsCorect: "Lista completă a alergiilor fiecărui pacient.",
+    raspunsCorect: "Examinare Nouă / Programează / Expirate.",
   },
   {
     id: 22,
-    intrebare: "În ce condiții poate fi refuzat un apel alocat?",
+    intrebare:
+      "Care dintre următoarele combinații privind permisiunile administrative este corectă?",
     optiuni: [
-      "Numai dacă există un motiv bine întemeiat.",
-      "Oricând, dacă nu a fost preluat voluntar.",
-      "Dacă echipajul are un singur medic.",
-      "Dacă echipajul preferă un apel mai apropiat, fără altă justificare.",
+      "HR efectuează toate promovările și concedierile, iar Directorul General gestionează exclusiv pontajul.",
+      "HR și conducerea gestionează certificările, indicativele, concediile și notele disciplinare, iar Directorul General efectuează promovările, retrogradările, angajările și concedierile.",
+      "Orice Medic Primar poate modifica gradele și efectua angajări.",
+      "Exclusiv Directorul General poate acorda certificări și indicative.",
     ],
-    raspunsCorect: "Numai dacă există un motiv bine întemeiat.",
+    raspunsCorect:
+      "HR și conducerea gestionează certificările, indicativele, concediile și notele disciplinare, iar Directorul General efectuează promovările, retrogradările, angajările și concedierile.",
   },
   {
     id: 23,
     intrebare:
-      "Ce informații pot fi consultate în profilul pacientului?",
+      "Un cadru medical urmează să fie retrogradat, însă nu este conectat. În același timp, o altă persoană urmează să fie angajată.\n\nCare afirmație este corectă?",
     optiuni: [
-      "Exclusiv numele și telefonul.",
-      "Exclusiv certificatele și facturile.",
-      "Alergii, afecțiuni, tratamente, note medicale, fișe, facturi și certificate.",
-      "Exclusiv fișele medicului care efectuează căutarea.",
+      "Ambele operațiuni necesită prezența persoanelor vizate.",
+      "Retrogradarea necesită acceptare, iar angajarea este automată.",
+      "Ambele operațiuni pot fi finalizate fără acceptarea persoanelor vizate.",
+      "Retrogradarea poate fi efectuată și când medicul este offline, iar persoana angajată trebuie să accepte angajarea.",
     ],
     raspunsCorect:
-      "Alergii, afecțiuni, tratamente, note medicale, fișe, facturi și certificate.",
+      "Retrogradarea poate fi efectuată și când medicul este offline, iar persoana angajată trebuie să accepte angajarea.",
   },
   {
     id: 24,
     intrebare:
-      "Ce diferență există între vizualizarea Hărții Live pentru gradele 100+ și celelalte grade?",
+      "Care dintre următoarele combinații privind achiziționarea echipamentelor este integral corectă?",
     optiuni: [
-      "Toate gradele văd exact aceleași informații.",
-      "Gradele 100+ văd echipajele, codurile 5 și informații suplimentare, iar celelalte grade văd harta cu apeluri.",
-      "Numai Directorul General vede apelurile active.",
-      "Celelalte grade nu pot accesa harta.",
+      "Tableta MDT – magazinul de echipament, 2.500 $; gipsul de mână – farmacie, 500 $.",
+      "Tableta MDT – farmacie, 2.500 $; gipsul de mână – magazinul de haine, 500 $.",
+      "Tableta MDT – magazinul de echipament, 500 $; gipsul de mână – farmacie, 2.500 $.",
+      "Ambele produse se achiziționează din farmacie, la un cost total de 2.500 $.",
     ],
     raspunsCorect:
-      "Gradele 100+ văd echipajele, codurile 5 și informații suplimentare, iar celelalte grade văd harta cu apeluri.",
+      "Tableta MDT – magazinul de echipament, 2.500 $; gipsul de mână – farmacie, 500 $.",
   },
   {
     id: 25,
-    intrebare: "Ce informații se introduc în secțiunea Triaj?",
+    intrebare:
+      "Un medic dorește să verifice simultan nivelul de stres al pacientului și numărul de doze rămase din tratamentul prescris. Ce instrumente trebuie să utilizeze?",
     optiuni: [
-      "Exclusiv numele medicului și indicativul.",
-      "Exclusiv costul și locația.",
-      "Doar diagnosticul final.",
-      "Tipul codului, numele persoanei și problema medicală.",
+      "Harta Live și nota medicală.",
+      "Secțiunea Certificate și Dispecerul.",
+      "Consultația cu stetoscopul pentru nivelul de stres și fișa medicală pentru dozele rămase.",
+      "Exclusiv secțiunea Overview.",
     ],
-    raspunsCorect: "Tipul codului, numele persoanei și problema medicală.",
+    raspunsCorect:
+      "Consultația cu stetoscopul pentru nivelul de stres și fișa medicală pentru dozele rămase.",
   },
   {
     id: 26,
-    intrebare: "Cum se programează o examinare medicală viitoare?",
+    intrebare:
+      "Care dintre următoarele asocieri între tipurile de apeluri și statusurile acestora este corectă?",
     optiuni: [
-      "Certificate – + Programează.",
-      "Dispecer – + Echipaj Nou.",
-      "Fișe – Salvează Draft.",
-      "Personal – Acțiune Rapidă.",
+      "Nepreluate – apeluri finalizate; Active – apeluri fără echipaj; Închise – apeluri în desfășurare.",
+      "Nepreluate – apeluri fără echipaj alocat; Active – apeluri în desfășurare; Închise – apeluri finalizate și închise.",
+      "Nepreluate – apeluri refuzate; Active – apeluri finalizate; Închise – apeluri fără echipaj.",
+      "Nepreluate – apeluri în desfășurare; Active – apeluri fără echipaj; Închise – apeluri refuzate.",
     ],
-    raspunsCorect: "Certificate – + Programează.",
+    raspunsCorect:
+      "Nepreluate – apeluri fără echipaj alocat; Active – apeluri în desfășurare; Închise – apeluri finalizate și închise.",
   },
   {
     id: 27,
     intrebare:
-      "Care afirmație despre stetoscop și fișa medicală este corectă?",
+      "Un cadru medical deține tableta MDT și este ON-DUTY, însă nu deține certificarea necesară pentru un echipaj special.\n\nCare afirmație este corectă?",
     optiuni: [
-      "Stetoscopul afișează exclusiv stresul, iar fișa nu conține informații despre medicamente.",
-      "Numai conducerea poate verifica stresul.",
-      "Stetoscopul afișează și nivelul de stres, iar fișa indică dozele rămase pentru fiecare medicament.",
-      "Dozele rămase se calculează exclusiv manual de farmacist.",
+      "Poate crea orice echipaj dacă patrulează singur.",
+      "Poate crea echipajul special dacă utilizează indicativul automat.",
+      "Poate crea echipajul special dacă nu preia apeluri.",
+      "Accesul la MDT nu înlocuiește obligația de a deține certificarea corespunzătoare echipajului special.",
     ],
     raspunsCorect:
-      "Stetoscopul afișează și nivelul de stres, iar fișa indică dozele rămase pentru fiecare medicament.",
+      "Accesul la MDT nu înlocuiește obligația de a deține certificarea corespunzătoare echipajului special.",
   },
   {
     id: 28,
     intrebare:
-      "Cine poate efectua promovări, retrogradări, angajări și concedieri prin MDT?",
+      "Analizează următoarele afirmații:\n1. Rezultatele testelor psihologice pentru port-armă se păstrează exclusiv în MDT.\n2. Evidența operațiilor faciale se păstrează și pe Discord.\n3. Administrarea Stresocalminului se înregistrează printr-o notă medicală.\n4. Operațiile faciale necesită adăugarea unor taxe suplimentare în MDT.\n\nCare afirmații sunt corecte?",
     optiuni: [
-      "Orice cadru medical de grad 100+.",
-      "Directorul General.",
-      "Orice membru HR.",
-      "Orice Medic Primar.",
+      "1, 2 și 3.",
+      "1 și 4.",
+      "2, 3 și 4.",
+      "Toate afirmațiile.",
     ],
-    raspunsCorect: "Directorul General.",
+    raspunsCorect: "1, 2 și 3.",
   },
   {
     id: 29,
-    intrebare: "Care este perioada de cooldown MDT și costul total?",
+    intrebare:
+      "Patru cadre medicale trebuie să suporte integral costul cooldown-ului MDT, conform ghidului. Care este durata individuală și costul total cumulat?",
     optiuni: [
-      "5 zile, 50.000 $.",
-      "3 zile, 10.000 $.",
-      "2 zile, 20.000 $.",
-      "3 zile, 30.000 $.",
+      "3 zile pentru fiecare și 40.000 $ în total.",
+      "4 zile pentru fiecare și 120.000 $ în total.",
+      "3 zile pentru fiecare și 120.000 $ în total.",
+      "3 zile pentru fiecare și 90.000 $ în total.",
     ],
-    raspunsCorect: "3 zile, 30.000 $.",
+    raspunsCorect: "3 zile pentru fiecare și 120.000 $ în total.",
   },
   {
     id: 30,
     intrebare:
-      "Cum finalizează documentația un medic care a tratat un pacient împreună cu un coleg?",
+      "În urma verificării activității unui medic, sunt constatate următoarele:\n1. A preluat un apel înainte de verificarea GPS-ului.\n2. A întocmit o singură fișă pentru doi pacienți tratați la același apel.\n3. A înregistrat administrarea Stresocalminului printr-o notă medicală completă.\n4. A refuzat un apel alocat fără un motiv bine întemeiat.\n5. A înregistrat rezultatul testului psihologic pentru port-armă exclusiv în MDT.\n\nCare dintre acțiuni reprezintă încălcări ale procedurilor?",
     optiuni: [
-      "Creează fișa direct din apel, adaugă pacientul și colegul, completează locația, triajul, narativul și tratamentele, apoi trimite fișa.",
-      "Creează o notă medicală fără asocierea apelului.",
-      "Întocmește câte o fișă pentru fiecare medic participant.",
-      "Închide apelul și înregistrează exclusiv costul tratamentului.",
+      "1, 3 și 5.",
+      "1, 2 și 4.",
+      "2, 3 și 4.",
+      "1, 2, 4 și 5.",
     ],
-    raspunsCorect:
-      "Creează fișa direct din apel, adaugă pacientul și colegul, completează locația, triajul, narativul și tratamentele, apoi trimite fișa.",
+    raspunsCorect: "1, 2 și 4.",
   },
 ];

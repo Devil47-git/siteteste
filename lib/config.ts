@@ -57,6 +57,15 @@ export const TESTS = [
     numarIntrebari: 12,
     cdZile: 3,
   },
+  {
+    id: "mdt",
+    nume: "MDT",
+    descriere: "Testul teoretic pentru cunoștințe MDT",
+    timpSecunde: 300,
+    greseliPermise: 2,
+    numarIntrebari: 12,
+    cdZile: 3,
+  },
 ] as const;
 
 export type TestId = (typeof TESTS)[number]["id"];

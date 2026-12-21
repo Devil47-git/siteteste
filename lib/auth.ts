@@ -24,6 +24,7 @@ export type User = {
     poateRezidentiat: boolean;
     poateBLS: boolean;
     poateRadio: boolean;
+    poateMDT: boolean;
   } | null;
 };
 

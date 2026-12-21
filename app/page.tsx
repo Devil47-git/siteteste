@@ -85,7 +85,7 @@ function TestCardItem({
           </a>
         )}
         {status.cdMs > 0 && (
-          <div className="cd-info" title="Cooldown înregistrat în Google Sheets (coloana S).">
+          <div className="cd-info" title="Cooldown înregistrat în Google Sheets (coloana T).">
             ⏳ Cooldown activ până pe {formatDataRo(Date.now() + status.cdMs)}
             {" "}— testul este INDISPONIBIL până când CD-ul expiră sau este plătit.
           </div>

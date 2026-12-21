@@ -9,19 +9,21 @@ export type MembruMedical = {
   poateRezidentiat: boolean;
   poateBLS: boolean;
   poateRadio: boolean;
-  /** Cooldown din coloana S a Google Sheets: data la care expiră per test. */
+  poateMDT: boolean;
+  /** Cooldown din coloana T a Google Sheets (Notite): data la care expiră per test. */
   cooldowns: Partial<Record<TestIdCooldown, number>>;
 };
 
-/** Testele pentru care exista cooldown pe coloana S. */
-export type TestIdCooldown = "smuls" | "rezidentiat" | "bls" | "radio";
+/** Testele pentru care exista cooldown pe coloana T (Notite). */
+export type TestIdCooldown = "smuls" | "rezidentiat" | "bls" | "radio" | "mdt";
 
-/** Zilele de cooldown per test (S.M.U.L.S/Rezidentiat: 5, B.L.S/Radio: 3). */
+/** Zilele de cooldown per test (S.M.U.L.S/Rezidentiat: 5, B.L.S/Radio/MDT: 3). */
 export const ZILE_CD: Record<TestIdCooldown, number> = {
   smuls: 5,
   rezidentiat: 5,
   bls: 3,
   radio: 3,
+  mdt: 3,
 };
 /**
  * Aliasurile acceptate pentru fiecare test. Ordinea din lista conteaza doar pentru
@@ -32,6 +34,7 @@ const ALIASURI: { re: RegExp; test: TestIdCooldown }[] = [
   { re: /rezidentiat|rezi\b/i, test: "rezidentiat" },
   { re: /b\.?\s?l\.?\s?s\b|bls/i, test: "bls" },
   { re: /radio|tet/i, test: "radio" },
+  { re: /\bmdt\b/i, test: "mdt" },
 ];
 
 /** Numește testul din text, indiferent de majuscule/minuscule, sau null. */
@@ -76,7 +79,7 @@ function tokenizeaza(text: string): Token[] {
     return null;
   };
   const cursor =
-    /(?<sanctiune>suspendat(?:[aoă])?|susp\.?|confiscat(?:[aoă])?|confisc\.|retinut(?:[aoă])?)|(?<test>\bs\.?\s?m\.?\s?u\.?\s?l\.?\s?s\b|\bsmuls\b|\brezidentiat\b|\brezi\b|\bb\.?\s?l\.?\s?s\b|\bbls\b|\bradio\b|\btet\b)|(?<data>\d{1,2}\s*[./-]\s*\d{1,2}(?:\s*[./-]\s*\d{2,4})?)/gi;
+    /(?<sanctiune>suspendat(?:[aoă])?|susp\.?|confiscat(?:[aoă])?|confisc\.|retinut(?:[aoă])?)|(?<test>\bs\.?\s?m\.?\s?u\.?\s?l\.?\s?s\b|\bsmuls\b|\brezidentiat\b|\brezi\b|\bb\.?\s?l\.?\s?s\b|\bbls\b|\bradio\b|\btet\b|\bmdt\b)|(?<data>\d{1,2}\s*[./-]\s*\d{1,2}(?:\s*[./-]\s*\d{2,4})?)/gi;
 
   for (const m of text.matchAll(cursor)) {
     if (m.groups?.sanctiune) {
@@ -198,13 +201,14 @@ function dataDinText(segment: string): number | null {
 }
 
 /**
- * Parsează coloana S și întoarce data până la care expiră cooldownul per test.
+ * Parsează coloana T (Notite) și întoarce data până la care expiră cooldownul per test.
  * Colonna e text liber și ordinea nu conteaza, ex:
  *   „Rezi - ( 29.09 ) / MOTO - ( 29.09 ) / PILOT 01.10”
  *   „SMULS P 30.09 / REZIDENTIAT 02.10”
  *   „radio/bls 20.10”          — o singură dată pentru ambele teste
  *   „bls 20.10 / radio 21.10” — fiecare test cu data lui
  *   „SUSPENDAT radio 20.10”   — sanctiune: CD pana la data, doar pentru radio
+ *   „MDT 20.10”                — cooldown pentru testul MDT
  * Data scrisă este data de EXPIRARE a CD-ului.
  * Un test fără data este ignorat; certificările nerecunoscute sunt ignorate.
  */
@@ -256,9 +260,11 @@ function calculeazaPermisiuniTeste(callsignNum: number) {
   // Radio si BLS pot fi solicitate de oricine din departament.
   // S.M.U.L.S: minim callsign 400+ (1..499, adica < 500)
   // Rezidentiat: minim callsign 300+ (1..399, adica < 400)
+  // MDT: oricine din departament (la fel ca BLS/Radio)
   return {
     poateBLS: true,
     poateRadio: true,
+    poateMDT: true,
     poateSMULS: callsignNum >= 1 && callsignNum < 500,
     poateRezidentiat: callsignNum >= 1 && callsignNum < 400,
   };
@@ -270,12 +276,13 @@ function parseazaRandMembru(c: readonly SheetCell[]): { discordId: string; membr
   // c[2] = NR. INSIGNA (Callsign) (Coloana C)
   // c[3] = NUME (Coloana D)
   // c[4] = RANK / Grad (Coloana E)
-  // c[19] = Discord ID (Coloana T)
+  // c[19] = Notite / cooldown (Coloana T)
+  // c[20] = Discord ID (Coloana U)
   const callsignRaw = c[2]?.v !== null && c[2]?.v !== undefined ? String(c[2]?.v).trim() : "";
   const numeRaw = c[3]?.v !== null && c[3]?.v !== undefined ? String(c[3]?.v).trim() : "";
   const gradRaw = c[4]?.v !== null && c[4]?.v !== undefined ? String(c[4]?.v).trim() : "";
-  const cdRaw = c[18]?.v !== null && c[18]?.v !== undefined ? String(c[18]?.v).trim() : "";
-  const discordIdRaw = c[19]?.v !== null && c[19]?.v !== undefined ? String(c[19]?.v).trim() : "";
+  const cdRaw = c[19]?.v !== null && c[19]?.v !== undefined ? String(c[19]?.v).trim() : "";
+  const discordIdRaw = c[20]?.v !== null && c[20]?.v !== undefined ? String(c[20]?.v).trim() : "";
 
   if (!discordIdRaw) return null;
 
@@ -384,6 +391,11 @@ export function areAccesLaTest(membru: MembruMedical, testId: string): { permis:
       return { permis: true };
     case "radio":
       if (!membru.poateRadio) {
+        return { permis: false, motiv: "Nu ai permisiunea pentru acest test." };
+      }
+      return { permis: true };
+    case "mdt":
+      if (!membru.poateMDT) {
         return { permis: false, motiv: "Nu ai permisiunea pentru acest test." };
       }
       return { permis: true };

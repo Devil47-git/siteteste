@@ -4,12 +4,14 @@ import { INTREBARI_SMULS } from "@/intrebari/smuls";
 import { INTREBARI_REZIDENTIAT } from "@/intrebari/rezidentiat";
 import { INTREBARI_BLS } from "@/intrebari/bls";
 import { INTREBARI_RADIO } from "@/intrebari/radio";
+import { INTREBARI_MDT } from "@/intrebari/mdt";
 
 const BANCOURI: Record<string, Intrebare[]> = {
   smuls: INTREBARI_SMULS,
   rezidentiat: INTREBARI_REZIDENTIAT,
   bls: INTREBARI_BLS,
   radio: INTREBARI_RADIO,
+  mdt: INTREBARI_MDT,
 };
 
 /** Indexul raspunsului corect, sau -1 daca `raspunsCorect` nu se potriveste. */
